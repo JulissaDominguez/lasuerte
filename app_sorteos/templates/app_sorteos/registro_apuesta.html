@@ -1,0 +1,34 @@
+{% extends 'app_sorteos/base.html' %}
+{% block content %}
+<div class="card shadow-lg p-4">
+  <h3 class="mb-3 text-center text-primary">Registrar Apuesta</h3>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Cliente</label>
+      <select name="cliente" class="form-select" required>
+        {% for c in clientes %}
+          <option value="{{ c.id }}">{{ c.nombre }} - DPI: {{ c.dpi }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Evento</label>
+      <select name="evento" class="form-select" required>
+        {% for e in eventos %}
+          <option value="{{ e.id }}">{{ e.sorteo.nombre }} - {{ e.fecha_evento }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Número apostado</label>
+      <input type="number" name="numero" min="0" max="99" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Monto (Q)</label>
+      <input type="number" step="0.01" name="monto" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Registrar Apuesta</button>
+  </form>
+</div>
+{% endblock %}

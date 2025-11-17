@@ -1,0 +1,29 @@
+# Entorno virtual
+venv/
+ENV/
+env/
+
+# Archivos de base de datos
+*.sqlite3
+
+# Configuraciones locales
+*.env
+.env/
+
+# Archivos de compilación
+__pycache__/
+*.pyc
+
+# Archivos de VSCode
+.vscode/
+
+# Archivos de logs
+*.log
+
+# Carpetas de caché Django
+staticfiles/
+media/
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini

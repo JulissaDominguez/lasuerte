@@ -1,0 +1,58 @@
+{% extends 'app_sorteos/base.html' %}
+
+{% block content %}
+
+<style>
+/* Sólo imprime el contenedor del voucher */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #voucher-print, #voucher-print * {
+        visibility: visible;
+    }
+    #voucher-print {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+</style>
+
+<div class="card shadow-lg p-4 text-center">
+
+  <!-- TÍTULO -->
+  <h4 class="text-success mb-3">🎟️ Apuesta registrada con éxito</h4>
+
+  <!-- VOUCHER A IMPRIMIR -->
+  <div id="voucher-print" class="border p-3 bg-white">
+    <h5>Voucher de Apuesta</h5>
+    <hr>
+    <p><strong>Cliente:</strong> {{ cliente.nombre }}</p>
+    <p><strong>Sorteo:</strong> {{ evento.sorteo.nombre }} ({{ evento.fecha_evento }})</p>
+    <p><strong>Número Apostado:</strong> {{ numero }}</p>
+    <p><strong>Monto:</strong> Q{{ monto }}</p>
+    <p><strong>Registrado por:</strong> {{ usuario.username }}</p>
+    <hr>
+    <p class="small text-muted">Conserve este comprobante. Validez 5 días hábiles.</p>
+  </div>
+
+  <!-- BOTÓN DISCRETO PARA IMPRIMIR -->
+  <button onclick="window.print()" class="btn btn-sm btn-secondary mt-3 no-print">
+      🖨️ Imprimir voucher
+  </button>
+
+  <!-- BOTÓN NORMAL -->
+  <a href="{% url 'registrar_apuesta' %}" class="btn btn-outline-primary mt-3 no-print">
+      Registrar otra apuesta
+  </a>
+
+</div>
+
+{% endblock %}

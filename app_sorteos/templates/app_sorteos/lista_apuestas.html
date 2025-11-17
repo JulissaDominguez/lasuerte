@@ -1,0 +1,32 @@
+{% extends 'app_sorteos/base.html' %}
+{% block content %}
+<h3 class="text-primary mb-4 text-center">Listado de Apuestas</h3>
+<table class="table table-bordered table-hover bg-white shadow-sm">
+  <thead class="table-dark text-center">
+    <tr>
+      <th>Cliente</th>
+      <th>Sorteo</th>
+      <th>Número</th>
+      <th>Monto (Q)</th>
+      <th>Fecha</th>
+      <th>Atendido por</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in apuestas %}
+    <tr>
+      <td>{{ a.cliente.nombre }}</td>
+      <td>{{ a.evento.sorteo.nombre }}</td>
+      <td class="text-center">{{ a.numero_apostado }}</td>
+      <td class="text-end">Q{{ a.monto }}</td>
+      <td>{{ a.fecha_apuesta|date:"d/m/Y H:i" }}</td>
+      <td>{{ a.atendido_por.username }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6" class="text-center text-muted">No hay apuestas registradas</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

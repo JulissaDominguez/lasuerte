@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: DejaVu Sans, sans-serif; margin: 30px; }
+    h2 { text-align: center; color: #003366; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #999; padding: 6px; font-size: 12px; }
+    th { background-color: #003366; color: white; }
+    tfoot td { font-weight: bold; }
+    .footer { text-align: center; font-size: 10px; margin-top: 20px; color: #666; }
+  </style>
+</head>
+<body>
+  <h2>🎲 Reporte de Apuestas - Sistema "La Suerte"</h2>
+  <p><strong>Fecha de generación:</strong> {{ fecha|date:"d/m/Y" }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Sorteo</th>
+        <th>Número</th>
+        <th>Monto (Q)</th>
+        <th>Atendido por</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in apuestas %}
+      <tr>
+        <td>{{ a.cliente.nombre }}</td>
+        <td>{{ a.evento.sorteo.nombre }}</td>
+        <td align="center">{{ a.numero_apostado }}</td>
+        <td align="right">{{ a.monto }}</td>
+        <td>{{ a.atendido_por.username }}</td>
+        <td>{{ a.fecha_apuesta|date:"d/m/Y H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" align="center">No hay apuestas registradas</td></tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3">Total Recaudado:</td>
+        <td colspan="3" align="right">Q{{ total_recaudado }}</td>
+      </tr>
+      <tr>
+        <td colspan="3">Total Pagado en Premios:</td>
+        <td colspan="3" align="right">Q{{ total_premios }}</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="footer">
+    <hr>
+    <p>Generado automáticamente por el sistema “La Suerte” © 2025</p>
+  </div>
+</body>
+</html>
