@@ -5,7 +5,7 @@ Permite registrar apuestas, visualizar listados, imprimir comprobantes y gestion
 
 ---
 
-## 🚀 Tecnologías utilizadas
+## Tecnologías utilizadas
 
 - Python 3.13  
 - Django 5+  
@@ -16,35 +16,35 @@ Permite registrar apuestas, visualizar listados, imprimir comprobantes y gestion
 
 ---
 
-## 📌 Funcionalidades principales
+## Funcionalidades principales
 
-### ✔️ Registro de apuestas
+### Registro de apuestas
 - Cliente  
 - Sorteo / Evento  
 - Número apostado  
 - Monto  
 - Usuario que registra  
 
-### ✔️ Voucher imprimible
+### Voucher imprimible
 - Estilo tipo ticket  
 - Modo especial sin bordes al imprimir  
 - Botón “Imprimir Voucher”
 
-### ✔️ Gestión de sorteos
+### Gestión de sorteos
 - Creación de sorteos  
 - Registro de resultados  
 - Listado de apuestas  
 
-### ✔️ Seguridad y administración
+### Seguridad y administración
 - Login
 - Roles básicos
 - Panel admin de Django
 
 ---
 
-## 🛠️ Instalación y configuración
+## Instalación y configuración
 
-### 1️⃣ Clonar el repositorio
+###  Clonar el repositorio
 ```bash
 git clone https://github.com/JulissaDominguez/lasuerte.git
 cd lasuerte
